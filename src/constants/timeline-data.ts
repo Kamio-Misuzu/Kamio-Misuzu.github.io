@@ -11,6 +11,16 @@ export interface TimelineEvent {
 
 export const timelineEvents: TimelineEvent[] = [
 	{
+		date: "2026年12月14日",
+		title: "MSConvFormer · AJSE 期刊录用",
+		description:
+			"MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification，由 Arabian Journal for Science and Engineering (AJSE) 录用。",
+		icon: "material-symbols:code-rounded",
+		category: "论文",
+		type: "paper",
+		achievement: "第一作者 · 已录用",
+	},
+	{
 		date: "2026年",
 		title: "AdaCARLA · ICONIP 2026 摘要展示",
 		description: "AdaCARLA: Adaptive Optimization for Self-supervised Contrastive Learning for Time Series Anomaly Detection，ICONIP 2026（CCF-C），获摘要展示录用。",
@@ -36,17 +46,6 @@ export const timelineEvents: TimelineEvent[] = [
 		category: "知识产权",
 		type: "project",
 		achievement: "核心成员 · 已获软件著作权",
-	},
-	{
-		date: "2026年",
-		title: "MSConvFormer · 期刊投稿",
-		description:
-			"投稿期刊论文: MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification",
-		icon: "material-symbols:code-rounded",
-		category: "论文",
-		type: "paper",
-		image: "",
-		achievement: "第一作者 · 在投",
 	},
 	{
 		date: "2026年9月",

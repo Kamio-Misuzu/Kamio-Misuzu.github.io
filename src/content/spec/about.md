@@ -1,6 +1,6 @@
 # Zhizun Zeng <span class="resume-name-en">曾智尊</span>
 
-M.S. student in Computer Science and Technology at Shenzhen University, with a B.S. in Artificial Intelligence from Guilin University of Electronic Technology. My interests include generative models, multimodal learning, and medical image analysis, with experience in model evaluation, inference optimization, and on-device deployment.
+M.S. student in Computer Science and Technology at Shenzhen University, with a B.S. in Artificial Intelligence from Guilin University of Electronic Technology. My research focuses on video world models. I am also interested in multimodal learning and medical image analysis, with experience in model evaluation, inference optimization, and on-device deployment.
 
 ## Education
 
@@ -36,6 +36,7 @@ M.S. student in Computer Science and Technology at Shenzhen University, with a B
 ## Research Interests
 
 <div class="interest-tags">
+<span class="interest-tag">Video World Models</span>
 <span class="interest-tag">Reward Model</span>
 <span class="interest-tag">Reinforcement Learning</span>
 <span class="interest-tag">VLM</span>
@@ -58,8 +59,18 @@ M.S. student in Computer Science and Technology at Shenzhen University, with a B
 
 <div class="publication-list">
 <details class="publication-card">
-<summary class="publication-summary"><span><h3 class="publication-title">MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification</h3><p class="publication-venue">Digital Signal Processing 2026 · JCR-Q2 · First author · Submitted</p></span><span class="publication-cue">+</span></summary>
-<div class="publication-body"><p>A multi-scale depthwise convolution Transformer for medical time series classification.</p></div>
+<summary class="publication-summary">
+<span>
+<h3 class="publication-title">MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification</h3>
+<p class="publication-authors">Zhizun Zeng, Jiamin Guan, Zilong Shao, Wei Zhang</p>
+<p class="publication-venue">Arabian Journal for Science and Engineering (AJSE) · First author · Accepted on <time datetime="2026-12-14">14 December 2026</time></p>
+</span>
+<span class="publication-cue">Details</span>
+</summary>
+<div class="publication-body" lang="en">
+<h4 lang="en">Abstract</h4>
+<p>Medical time series such as electroencephalography (EEG) and electrocardiography (ECG) encode diagnostic information across multiple temporal scales. Transformer models capture long-range dependencies but provide limited explicit inductive bias for scale-specific local morphology, whereas convolutional networks extract local patterns efficiently but may be constrained in modelling sequence-wide dependencies. We present MSConvFormer, a hybrid classifier combining Multi-Scale Temporal Convolution (MSTC) blocks with a Transformer encoder. Parallel depthwise-separable convolutions with different kernel sizes and dilation rates extract multi-scale temporal features, while feature fusion and residual connections integrate local representations. The Transformer models sequence-wide dependencies, attention-based temporal pooling aggregates informative features, and latent-space Manifold Mixup provides training regularisation. Experiments on three public EEG and ECG benchmarks show that MSConvFormer achieves subject-independent macro-F1 scores of 84.68%, 55.72% and 84.45% on APAVA, ADFTD and PTB, respectively, with 57.89% accuracy on the three-class ADFTD task. Local five-seed comparisons with HM-BiTCN and Medformer show higher mean accuracy and macro-F1 across all three datasets, although probability-ranking metrics exhibit trade-offs. A unified NVIDIA RTX 4090 benchmark further demonstrates faster median and P95 inference than five Transformer comparators. These results highlight the classification effectiveness and inference efficiency of MSConvFormer under the evaluated protocols, while broader clinical generalisation requires further validation.</p>
+</div>
 </details>
 
 <details class="publication-card">

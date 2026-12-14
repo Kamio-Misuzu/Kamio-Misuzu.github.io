@@ -1,6 +1,6 @@
 # 曾智尊 <span class="resume-name-en">Zhizun Zeng</span>
 
-深圳大学计算机科学与技术硕士生，本科毕业于桂林电子科技大学人工智能专业。关注生成式模型、多模态学习与医学影像分析，也持续探索模型评测、推理优化与端侧部署。
+深圳大学计算机科学与技术硕士生，本科毕业于桂林电子科技大学人工智能专业。研究方向以视频世界模型为主，也关注多模态学习和医学影像分析，并具备模型评测、推理优化与端侧部署经验。
 
 ## 教育经历
 
@@ -36,6 +36,7 @@
 ## 研究兴趣
 
 <div class="interest-tags">
+<span class="interest-tag">视频世界模型</span>
 <span class="interest-tag">Reward Model</span>
 <span class="interest-tag">强化学习</span>
 <span class="interest-tag">VLM</span>
@@ -58,8 +59,18 @@
 
 <div class="publication-list">
 <details class="publication-card">
-<summary class="publication-summary"><span><h3 class="publication-title">MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification</h3><p class="publication-venue">Digital Signal Processing 2026 · JCR-Q2 · 第一作者 · 在投</p></span><span class="publication-cue">+</span></summary>
-<div class="publication-body"><p>面向医学时间序列分类的多尺度深度卷积 Transformer。</p></div>
+<summary class="publication-summary">
+<span>
+<h3 class="publication-title">MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification</h3>
+<p class="publication-authors">Zhizun Zeng, Jiamin Guan, Zilong Shao, Wei Zhang</p>
+<p class="publication-venue">Arabian Journal for Science and Engineering (AJSE) · 第一作者 · 已录用 · <time datetime="2026-12-14">2026 年 12 月 14 日</time></p>
+</span>
+<span class="publication-cue">详情</span>
+</summary>
+<div class="publication-body" lang="en">
+<h4 lang="zh">摘要</h4>
+<p>Medical time series such as electroencephalography (EEG) and electrocardiography (ECG) encode diagnostic information across multiple temporal scales. Transformer models capture long-range dependencies but provide limited explicit inductive bias for scale-specific local morphology, whereas convolutional networks extract local patterns efficiently but may be constrained in modelling sequence-wide dependencies. We present MSConvFormer, a hybrid classifier combining Multi-Scale Temporal Convolution (MSTC) blocks with a Transformer encoder. Parallel depthwise-separable convolutions with different kernel sizes and dilation rates extract multi-scale temporal features, while feature fusion and residual connections integrate local representations. The Transformer models sequence-wide dependencies, attention-based temporal pooling aggregates informative features, and latent-space Manifold Mixup provides training regularisation. Experiments on three public EEG and ECG benchmarks show that MSConvFormer achieves subject-independent macro-F1 scores of 84.68%, 55.72% and 84.45% on APAVA, ADFTD and PTB, respectively, with 57.89% accuracy on the three-class ADFTD task. Local five-seed comparisons with HM-BiTCN and Medformer show higher mean accuracy and macro-F1 across all three datasets, although probability-ranking metrics exhibit trade-offs. A unified NVIDIA RTX 4090 benchmark further demonstrates faster median and P95 inference than five Transformer comparators. These results highlight the classification effectiveness and inference efficiency of MSConvFormer under the evaluated protocols, while broader clinical generalisation requires further validation.</p>
+</div>
 </details>
 
 <details class="publication-card">
