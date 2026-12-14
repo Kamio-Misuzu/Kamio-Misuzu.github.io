@@ -11,7 +11,7 @@ export interface TimelineEvent {
 
 export const timelineEvents: TimelineEvent[] = [
 	{
-		date: "2026年12月14日",
+		date: "2026",
 		title: "MSConvFormer · AJSE 期刊录用",
 		description:
 			"MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification，由 Arabian Journal for Science and Engineering (AJSE) 录用。",

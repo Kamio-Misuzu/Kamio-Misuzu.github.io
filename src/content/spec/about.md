@@ -63,7 +63,7 @@ M.S. student in Computer Science and Technology at Shenzhen University, with a B
 <span>
 <h3 class="publication-title">MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification</h3>
 <p class="publication-authors">Zhizun Zeng, Jiamin Guan, Zilong Shao, Wei Zhang</p>
-<p class="publication-venue">Arabian Journal for Science and Engineering (AJSE) · First author · Accepted on <time datetime="2026-12-14">14 December 2026</time></p>
+<p class="publication-venue">Arabian Journal for Science and Engineering (AJSE) · First author · Accepted in <time datetime="2026">2026</time></p>
 </span>
 <span class="publication-cue">Details</span>
 </summary>
