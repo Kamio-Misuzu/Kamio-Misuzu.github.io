@@ -63,7 +63,7 @@
 <span>
 <h3 class="publication-title">MSConvFormer: A Multi-Scale Depthwise Convolution Transformer for Medical Time Series Classification</h3>
 <p class="publication-authors">Zhizun Zeng, Jiamin Guan, Zilong Shao, Wei Zhang</p>
-<p class="publication-venue">Arabian Journal for Science and Engineering (AJSE) · 第一作者 · 已录用 · <time datetime="2026">2026</time></p>
+<p class="publication-venue">Arabian Journal for Science and Engineering (AJSE) (JCR-Q2) · 第一作者 · 已录用 · <time datetime="2026">2026</time></p>
 </span>
 <span class="publication-cue">详情</span>
 </summary>
