@@ -60,7 +60,7 @@ for (const [path, url] of Object.entries(certImageRecords)) {
     </div>
 
     <!-- 证书弹窗 -->
-    <div class="cert-modal" data-cert-modal hidden role="dialog" aria-modal="true" aria-labelledby="cert-modal-caption">
+    <dialog class="cert-modal" data-cert-modal aria-labelledby="cert-modal-caption">
         <div class="cert-modal-backdrop" data-cert-modal-backdrop aria-hidden="true"></div>
         <div class="cert-modal-stage" data-cert-modal-stage>
             <button class="cert-modal-close" data-cert-modal-close type="button" aria-label="Close">
@@ -68,13 +68,14 @@ for (const [path, url] of Object.entries(certImageRecords)) {
                     <path d="M6 6 L18 18 M18 6 L6 18"></path>
                 </svg>
             </button>
-            <div class="cert-modal-image-wrap">
+            <div class="cert-modal-image-wrap" data-cert-modal-image-wrap>
                 <div class="cert-modal-spinner" data-cert-modal-spinner aria-hidden="true"></div>
                 <img class="cert-modal-image" data-cert-modal-img src="" alt="" />
             </div>
+            <div class="cert-modal-gallery" data-cert-modal-gallery role="region" aria-labelledby="cert-modal-caption" tabindex="0" hidden></div>
             <p class="cert-modal-caption" id="cert-modal-caption" data-cert-modal-title></p>
         </div>
-    </div>
+    </dialog>
 
     <script is:inline define:vars={{ certImageMap }}>
         window.__certImageMap = certImageMap;
@@ -837,18 +838,26 @@ for (const [path, url] of Object.entries(certImageRecords)) {
     :global(.cert-modal) {
         position: fixed;
         inset: 0;
-        z-index: 9999;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border: 0;
         display: grid;
         place-items: center;
         padding: 2.5rem 1.5rem;
+        background: transparent;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.22s ease;
     }
+    :global(.cert-modal::backdrop) { background: transparent; }
     :global(.cert-modal[data-state="open"]) {
         opacity: 1;
         pointer-events: auto;
     }
+    :global(.cert-modal:not([open])), :global(.cert-modal [hidden]) { display: none; }
     :global(.cert-modal-backdrop) {
         position: absolute;
         inset: 0;
@@ -943,6 +952,37 @@ for (const [path, url] of Object.entries(certImageRecords)) {
     }
     :global(.cert-modal-spinner.is-hidden) { opacity: 0; }
     @keyframes cert-spin { to { transform: rotate(360deg); } }
+
+    :global(.cert-modal-gallery) {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0.85rem clamp(0.5rem, 3vw, 1.5rem) 1rem;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        border-radius: var(--radius-large);
+        background: var(--card-bg);
+    }
+    :global(.cert-gallery-hint) {
+        margin: 0 2.75rem 0.85rem 0;
+        color: var(--text-75);
+        font-size: 0.875rem;
+    }
+    :global(.cert-modal-gallery figure) {
+        max-width: 36rem;
+        margin: 0 auto;
+    }
+    :global(.cert-modal-gallery figure + figure) { margin-top: 1.25rem; }
+    :global(.cert-modal-gallery figcaption) {
+        margin-bottom: 0.4rem;
+        color: var(--text-90);
+        font-weight: 700;
+    }
+    :global(.cert-modal-gallery img) {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 0.45rem;
+    }
     :global(.cert-modal-caption) {
         flex: 0 0 auto;
         align-self: center;
@@ -1075,31 +1115,48 @@ for (const [path, url] of Object.entries(certImageRecords)) {
         const backdrop = modal.querySelector("[data-cert-modal-backdrop]");
         const closeBtn = modal.querySelector("[data-cert-modal-close]");
         const spinner = modal.querySelector("[data-cert-modal-spinner]");
-        if (!img || !titleEl || !spinner) return;
+        const imageWrap = modal.querySelector("[data-cert-modal-image-wrap]");
+        const gallery = modal.querySelector("[data-cert-modal-gallery]");
+        if (!img || !titleEl || !spinner || !imageWrap || !gallery) return;
 
         let lastFocus = null;
+        let closeTimer;
 
-        const open = (rawKey, title, source) => {
-            const url = resolveCertUrl(rawKey);
+        const open = (source) => {
+            const template = source.querySelector("template[data-cert-gallery-content]");
+            const key = source.dataset.cert;
+            if (!template && !key) return;
+
+            clearTimeout(closeTimer);
+            const title = source.dataset.certTitle || "";
             lastFocus = source;
-            titleEl.textContent = title || "";
-            img.classList.remove("is-loaded");
-            spinner.classList.remove("is-hidden");
-            img.src = url;
-            img.alt = title || "";
-            modal.hidden = false;
+            titleEl.textContent = title;
+            imageWrap.hidden = !!template;
+            gallery.hidden = !template;
+            if (template) {
+                gallery.replaceChildren(template.content.cloneNode(true));
+            } else {
+                img.classList.remove("is-loaded");
+                spinner.classList.remove("is-hidden");
+                img.src = resolveCertUrl(key);
+                img.alt = title;
+            }
+            if (!modal.open) modal.showModal();
             void modal.offsetWidth;
             modal.dataset.state = "open";
             document.body.style.overflow = "hidden";
-            setTimeout(() => closeBtn && closeBtn.focus(), 50);
+            gallery.scrollTop = 0;
+            (template ? gallery : closeBtn)?.focus({ preventScroll: true });
         };
 
         const close = () => {
+            if (modal.dataset.state !== "open") return;
             delete modal.dataset.state;
             document.body.style.overflow = "";
-            setTimeout(() => {
-                modal.hidden = true;
-                img.src = "";
+            closeTimer = setTimeout(() => {
+                modal.close();
+                img.removeAttribute("src");
+                gallery.replaceChildren();
                 if (lastFocus) {
                     try { lastFocus.focus(); } catch (e) {}
                     lastFocus = null;
@@ -1116,15 +1173,25 @@ for (const [path, url] of Object.entries(certImageRecords)) {
             titleEl.textContent = "图片加载失败 / Image failed to load: " + img.src;
         });
 
+        modal.addEventListener("cancel", (event) => {
+            event.preventDefault();
+            close();
+        }, { signal });
+
+        document.addEventListener("swup:content:replace", () => {
+            if (!lastFocus || modal.isConnected) return;
+            clearTimeout(closeTimer);
+            document.body.style.overflow = "";
+            lastFocus = null;
+        }, { signal });
+
         document.addEventListener("click", (event) => {
             const t = event.target;
             if (!t) return;
             const item = t.closest && t.closest(".award-item.has-cert");
             if (item && !(t.closest && t.closest("[data-cert-modal]"))) {
                 event.preventDefault();
-                const key = item.dataset.cert || "";
-                const title = item.dataset.certTitle || "";
-                if (key) open(key, title, item);
+                open(item);
                 return;
             }
             if (
@@ -1136,17 +1203,11 @@ for (const [path, url] of Object.entries(certImageRecords)) {
         }, { signal });
 
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !modal.hidden) {
-                close();
-                return;
-            }
             if (event.key === "Enter" || event.key === " ") {
                 const active = document.activeElement;
                 if (active && active.classList && active.classList.contains("has-cert")) {
                     event.preventDefault();
-                    const key = active.dataset.cert || "";
-                    const title = active.dataset.certTitle || "";
-                    if (key) open(key, title, active);
+                    open(active);
                 }
             }
         }, { signal });

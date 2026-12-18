@@ -266,7 +266,14 @@ keywords = {Gaze Estimation, State Space Model, VMamba, Hybrid Model}
 ## 竞赛获奖
 
 <ul class="award-list">
-<li class="award-item award-silver"><span class="award-medal" aria-hidden="true">2nd</span><div class="award-text"><p class="award-name">华为杯研究生数学建模竞赛</p><p class="award-detail">2026 · 国家级二等奖 · Top 2.5%</p></div></li>
+<li class="award-item award-silver has-cert" data-cert-title="华为杯研究生数学建模竞赛 · 2026" aria-haspopup="dialog">
+<span class="award-medal" aria-hidden="true">2nd</span><div class="award-text"><p class="award-name">华为杯研究生数学建模竞赛</p><p class="award-detail">2026 · 国家级二等奖 · Top 2.5%</p></div>
+<template data-cert-gallery-content>
+<p class="cert-gallery-hint">上下滑动查看两份证明</p>
+<figure><figcaption>获奖证书</figcaption><img src="/awards/huawei-cup-2026-award.webp" alt="华为杯研究生数学建模竞赛二等奖证书" width="1202" height="1700" decoding="async" /></figure>
+<figure><figcaption>参赛证明</figcaption><img src="/awards/huawei-cup-2026-participation.webp" alt="华为杯研究生数学建模竞赛参赛证明" width="1202" height="1700" decoding="async" /></figure>
+</template>
+</li>
 <li class="award-item award-gold has-cert" data-cert="/awards/huawei-ict.png" data-cert-title="华为 ICT 大赛 · 昇腾 AI 赛道 · 2025 · 全球一等奖"><span class="award-medal" aria-hidden="true">1st</span><div class="award-text"><p class="award-name">华为 ICT 大赛 · 昇腾 AI 赛道</p><p class="award-detail">2025 · 全球一等奖</p></div></li>
 <li class="award-item has-cert" data-cert="/awards/icm-mcm.png" data-cert-title="美国大学生数学建模竞赛 · 2025 · Honorable Mention"><span class="award-medal" aria-hidden="true">HM</span><div class="award-text"><p class="award-name">美国大学生数学建模竞赛</p><p class="award-detail">2025 · Honorable Mention</p></div></li>
 <li class="award-item award-silver has-cert" data-cert="/awards/cumcm.jpg" data-cert-title="全国大学生数学建模竞赛 · 2024 · 国家级二等奖"><span class="award-medal" aria-hidden="true">2nd</span><div class="award-text"><p class="award-name">全国大学生数学建模竞赛</p><p class="award-detail">2024 · 国家级二等奖</p></div></li>
